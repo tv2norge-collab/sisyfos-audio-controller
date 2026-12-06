@@ -1,20 +1,21 @@
 import { Socket } from 'socket.io'
-import { VuType } from '../../../shared/src/utils/vu-server-types'
+import {
+    VuType,
+    VU_LEVELS_EVENT,
+} from '../../../shared/src/utils/vu-server-types'
 
-const sockets: Array<Socket> = []
+const sockets = new Set<Socket>()
+
+/** Levels waiting to be sent, as flat faderIndex, channelIndex, level triples. */
+const pendingLevels = new Map<VuType, number[]>()
+let flushScheduled = false
 
 export function socketSubscribeVu(socket: Socket) {
-    const i = sockets.indexOf(socket)
-    if (i === -1) {
-        sockets.push(socket)
-    }
+    sockets.add(socket)
 }
 
 export function socketUnsubscribeVu(socket: Socket) {
-    const i = sockets.indexOf(socket)
-    if (i >= 0) {
-        sockets.splice(i, 1)
-    }
+    sockets.delete(socket)
 }
 
 export function sendVuLevel(
@@ -23,7 +24,29 @@ export function sendVuLevel(
     channelIndex: number,
     level: number
 ) {
-    sockets.forEach((socket) => {
-        socket.emit(type, faderIndex, channelIndex, level)
+    if (sockets.size === 0) return
+
+    let levels = pendingLevels.get(type)
+    if (!levels) {
+        levels = []
+        pendingLevels.set(type, levels)
+    }
+    levels.push(faderIndex, channelIndex, level)
+
+    if (!flushScheduled) {
+        flushScheduled = true
+        // Mixer connections set all levels of an update synchronously, so
+        // flushing after the current tick sends each update as one message.
+        setImmediate(flushVuLevels)
+    }
+}
+
+function flushVuLevels() {
+    flushScheduled = false
+    pendingLevels.forEach((levels, type) => {
+        sockets.forEach((socket) => {
+            socket.emit(VU_LEVELS_EVENT, type, levels)
+        })
     })
+    pendingLevels.clear()
 }

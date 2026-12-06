@@ -18,7 +18,11 @@ import {
     ChMixerConnection,
     NumberOfChannels,
 } from '../../../shared/src/reducers/channelsReducer'
-import { VuType } from '../../../shared/src/utils/vu-server-types'
+import {
+    SUBSCRIBE_VU_METER,
+    VuType,
+    VU_LEVELS_EVENT,
+} from '../../../shared/src/utils/vu-server-types'
 import { MixerSettings } from '../../../shared/src/reducers/settingsReducer'
 import type { Store } from 'redux'
 import { getSisyfosReduxState } from './labels'
@@ -28,6 +32,35 @@ const SISYFOS_EXTERNAL_STATE_UPDATED = '@@sisyfos/EXTERNAL_STATE_UPDATED'
 
 export const socketClientHandlers = (store: Store) => {
     const dispatch = store.dispatch
+
+    const setVuLevel = (
+        type: VuType,
+        faderIndex: number,
+        channelIndex: number,
+        level: number
+    ) => {
+        switch (type) {
+            case VuType.Channel:
+                if (!vuMeters[faderIndex]) vuMeters[faderIndex] = []
+                vuMeters[faderIndex][channelIndex] = level
+                break
+            case VuType.Reduction: {
+                const { settings } = getSisyfosReduxState()
+                if (
+                    settings[0].showChanStrip === faderIndex ||
+                    settings[0].showChanStripFull === faderIndex
+                ) {
+                    dispatch({
+                        type: FaderActionTypes.SET_VU_REDUCTION_LEVEL,
+                        faderIndex,
+                        level,
+                    })
+                }
+                break
+            }
+        }
+    }
+
     window.socketIoClient
         .on('connect', () => {
             dispatch({
@@ -36,11 +69,7 @@ export const socketClientHandlers = (store: Store) => {
             })
             console.log('CONNECTED TO SISYFOS SERVER')
             if (!window.location.search.includes('vu=0')) {
-                // subscribe to VU'
-                window.socketIoClient.emit(
-                    'subscribe-vu-meter',
-                    'subscribe to vu meters'
-                )
+                window.socketIoClient.emit(SUBSCRIBE_VU_METER)
             }
         })
         .on('disconnect', () => {
@@ -137,27 +166,9 @@ export const socketClientHandlers = (store: Store) => {
                 customPages: payload,
             })
         })
-        .on(
-            VuType.Channel,
-            (faderIndex: number, channelIndex: number, level: number) => {
-                if (!vuMeters[faderIndex]) vuMeters[faderIndex] = []
-                vuMeters[faderIndex][channelIndex] = level
+        .on(VU_LEVELS_EVENT, (type: VuType, levels: number[]) => {
+            for (let i = 0; i + 2 < levels.length; i += 3) {
+                setVuLevel(type, levels[i], levels[i + 1], levels[i + 2])
             }
-        )
-        .on(
-            VuType.Reduction,
-            (faderIndex: number, channelIndex: number, level: number) => {
-                const reduxState = getSisyfosReduxState()
-                if (
-                    reduxState.settings[0].showChanStrip === faderIndex ||
-                    reduxState.settings[0].showChanStripFull === faderIndex
-                ) {
-                    dispatch({
-                        type: FaderActionTypes.SET_VU_REDUCTION_LEVEL,
-                        faderIndex: faderIndex,
-                        level: level,
-                    })
-                }
-            }
-        )
+        })
 }

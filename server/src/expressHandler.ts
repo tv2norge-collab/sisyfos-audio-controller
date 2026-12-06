@@ -1,5 +1,6 @@
 import { logger } from './utils/logger'
 import { socketSubscribeVu, socketUnsubscribeVu } from './utils/vuServer'
+import { SUBSCRIBE_VU_METER } from '../../shared/src/utils/vu-server-types'
 import {
     socketSubscribeOutputLevel,
     socketUnsubscribeOutputLevel,
@@ -271,7 +272,7 @@ socketServer.on('connection', (socket: any) => {
     logger.info(`Client connected: ${socket.client.id}`)
     global.mainThreadHandler.socketServerHandlers(socket)
 
-    socket.on('subscribe-vu-meter', () => {
+    socket.on(SUBSCRIBE_VU_METER, () => {
         logger.debug('Socket subscribe vu')
         socketSubscribeVu(socket)
     })
