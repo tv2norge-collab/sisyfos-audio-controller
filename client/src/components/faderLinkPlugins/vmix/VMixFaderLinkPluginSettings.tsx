@@ -56,7 +56,7 @@ const VMixFaderLinkPluginSettings: React.FC<FaderLinkPluginSettingsRendererProps
         const addMapping = () => {
             updateMappings([
                 ...options.channelMappings,
-                { channelIndex: 0, prefix: '', isLinkablePrimary: false, isLinked: false },
+                { channelIndex: 0, isLinkablePrimary: false, isLinked: false },
             ])
         }
 
@@ -96,7 +96,6 @@ const VMixFaderLinkPluginSettings: React.FC<FaderLinkPluginSettingsRendererProps
                         <thead>
                             <tr>
                                 <th>Sisyfos channel</th>
-                                <th>Preset prefix</th>
                                 <th>Linkable primary</th>
                                 <th>Linked</th>
                                 <th aria-label="Actions" />
@@ -124,21 +123,6 @@ const VMixFaderLinkPluginSettings: React.FC<FaderLinkPluginSettingsRendererProps
                                                     )
                                                 )
                                             }
-                                        />
-                                    </td>
-                                    <td>
-                                        <input
-                                            className="vmix-fader-link-table-input"
-                                            type="text"
-                                            value={mapping.prefix}
-                                            onChange={(e) =>
-                                                updateMapping(
-                                                    index,
-                                                    'prefix',
-                                                    e.target.value
-                                                )
-                                            }
-                                            placeholder="e.g. EXT1"
                                         />
                                     </td>
                                     <td>
@@ -174,7 +158,7 @@ const VMixFaderLinkPluginSettings: React.FC<FaderLinkPluginSettingsRendererProps
                             {!options.channelMappings.length && (
                                 <tr>
                                     <td
-                                        colSpan={5}
+                                        colSpan={4}
                                         className="vmix-fader-link-table-empty"
                                     >
                                         No mappings configured.

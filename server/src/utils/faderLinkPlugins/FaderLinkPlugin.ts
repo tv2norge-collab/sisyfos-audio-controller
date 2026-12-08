@@ -11,9 +11,16 @@ export interface FaderLinkPluginContext extends FaderLinkPluginConnectionContext
     clearAllLinkCapabilities: () => void
 }
 
+/** How a fader takes part in linking, as far as its VU meters are concerned. */
+export interface FaderLinkState {
+    isLinked: boolean
+    isLinkablePrimary: boolean
+    isLinkableSecondary: boolean
+}
+
 export interface MixerFaderLinkPlugin {
     onFaderLink(primaryFaderIndex: number, linkOn: boolean): void
-    sendVuLevels(faderIndex: number, levelL: number, levelR: number, isLinked: boolean, isLinkedPrimary: boolean): void
+    sendVuLevels(faderIndex: number, levelL: number, levelR: number, fader: FaderLinkState): void
     reset?(): void
 }
 

@@ -590,9 +590,11 @@ export class VMixMixerConnection implements MixerConnection {
         const levelR = isPaused ? 0 : dbToFloat(input.meterF2 + 12)
         if (this.faderLinkPlugin) {
             const fader = state.faders[0].fader[assignedFaderIndex]
-            const isLinked = fader?.isLinked === true
-            const isLinkedPrimary = isLinked && fader?.capabilities?.isLinkablePrimary === true
-            this.faderLinkPlugin.sendVuLevels(assignedFaderIndex, levelL, levelR, isLinked, isLinkedPrimary)
+            this.faderLinkPlugin.sendVuLevels(assignedFaderIndex, levelL, levelR, {
+                isLinked: fader?.isLinked === true,
+                isLinkablePrimary: fader?.capabilities?.isLinkablePrimary === true,
+                isLinkableSecondary: fader?.capabilities?.isLinkableSecondary === true,
+            })
         } else {
             sendVuLevel(assignedFaderIndex, VuType.Channel, 0, levelL)
             sendVuLevel(assignedFaderIndex, VuType.Channel, 1, levelR)
