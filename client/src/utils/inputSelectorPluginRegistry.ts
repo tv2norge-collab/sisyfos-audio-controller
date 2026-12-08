@@ -3,6 +3,8 @@ import { MixerPluginConfig } from '../../../shared/src/inputSelectorPlugins/Inpu
 import { Fader } from '../../../shared/src/reducers/fadersReducer'
 import DigigramInputSelectorPluginSettings from '../components/inputSelectorPlugins/digigram/DigigramInputSelectorPluginSettings'
 import DigigramInputSelectorPluginChannelLayout from '../components/inputSelectorPlugins/digigram/DigigramInputSelectorPluginChannelLayout'
+import SidebandInputSelectorPluginSettings from '../components/inputSelectorPlugins/sideband/SidebandInputSelectorPluginSettings'
+import SidebandInputSelectorPluginChannelLayout from '../components/inputSelectorPlugins/sideband/SidebandInputSelectorPluginChannelLayout'
 
 export interface InputSelectorPluginSettingsRendererProps {
     config: MixerPluginConfig
@@ -27,6 +29,10 @@ const registry: Record<string, ClientInputSelectorPluginDefinition> = {
     digigram: {
         SettingsRenderer: DigigramInputSelectorPluginSettings,
         ChannelLayoutRenderer: DigigramInputSelectorPluginChannelLayout,
+    },
+    'sideband-selector': {
+        SettingsRenderer: SidebandInputSelectorPluginSettings,
+        ChannelLayoutRenderer: SidebandInputSelectorPluginChannelLayout,
     },
 }
 

@@ -92,19 +92,28 @@ class VMixFaderLinkPlugin implements MixerFaderLinkPlugin {
         // Both inputs of a pair carry the same two channels. Unlinked, the
         // primary passes only channel 1 and the secondary only channel 2.
         // Linked, the primary passes both and the secondary is muted.
-        if (fader.isLinkablePrimary) {
-            sendVuLevel(faderIndex, VuType.Channel, 0, levelL)
-            if (fader.isLinked) {
-                sendVuLevel(faderIndex + 1, VuType.Channel, 0, levelR)
-            }
-        } else if (fader.isLinkableSecondary) {
-            if (!fader.isLinked) {
-                sendVuLevel(faderIndex, VuType.Channel, 0, levelR)
-            }
-        } else {
-            sendVuLevel(faderIndex, VuType.Channel, 0, levelL)
-            sendVuLevel(faderIndex, VuType.Channel, 1, levelR)
+        sendPairVuLevels(faderIndex, levelL, levelR, fader)
+    }
+}
+
+/**
+ * A linkable pair's meters: linked, the primary input plays both channels, metered on the
+ * primary's fader (left) and the secondary's (right), and the secondary nothing; unlinked, the
+ * primary meters its first channel and the secondary its second.
+ */
+export function sendPairVuLevels(faderIndex: number, levelL: number, levelR: number, fader: FaderLinkState): void {
+    if (fader.isLinkablePrimary) {
+        sendVuLevel(faderIndex, VuType.Channel, 0, levelL)
+        if (fader.isLinked) {
+            sendVuLevel(faderIndex + 1, VuType.Channel, 0, levelR)
         }
+    } else if (fader.isLinkableSecondary) {
+        if (!fader.isLinked) {
+            sendVuLevel(faderIndex, VuType.Channel, 0, levelR)
+        }
+    } else {
+        sendVuLevel(faderIndex, VuType.Channel, 0, levelL)
+        sendVuLevel(faderIndex, VuType.Channel, 1, levelR)
     }
 }
 

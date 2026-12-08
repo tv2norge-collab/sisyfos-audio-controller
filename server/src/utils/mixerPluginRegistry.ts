@@ -14,7 +14,9 @@ import {
     MixerFaderLinkPlugin,
 } from './faderLinkPlugins/FaderLinkPlugin'
 import { digigramInputSelectorPluginDefinition } from './inputSelectorPlugins/digigram'
+import { sidebandInputSelectorPluginDefinition } from './inputSelectorPlugins/sideband'
 import { vmixFaderLinkPluginDefinition } from './faderLinkPlugins/vmix'
+import { sidebandFaderLinkPluginDefinition } from './faderLinkPlugins/sideband'
 
 interface BaseEntry {
     manifest: MixerPluginManifest
@@ -38,10 +40,20 @@ const registry: Record<string, PluginEntry> = {
         manifest: digigramInputSelectorPluginDefinition.manifest,
         factory: digigramInputSelectorPluginDefinition.factory,
     },
+    [sidebandInputSelectorPluginDefinition.manifest.pluginId]: {
+        stateKey: 'inputSelectorPlugin',
+        manifest: sidebandInputSelectorPluginDefinition.manifest,
+        factory: sidebandInputSelectorPluginDefinition.factory,
+    },
     [vmixFaderLinkPluginDefinition.manifest.pluginId]: {
         stateKey: 'faderLinkPlugin',
         manifest: vmixFaderLinkPluginDefinition.manifest,
         factory: vmixFaderLinkPluginDefinition.factory,
+    },
+    [sidebandFaderLinkPluginDefinition.manifest.pluginId]: {
+        stateKey: 'faderLinkPlugin',
+        manifest: sidebandFaderLinkPluginDefinition.manifest,
+        factory: sidebandFaderLinkPluginDefinition.factory,
     },
 }
 

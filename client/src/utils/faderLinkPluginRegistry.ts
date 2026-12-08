@@ -1,6 +1,7 @@
 import React from 'react'
 import { MixerPluginConfig } from '../../../shared/src/inputSelectorPlugins/InputSelectorPluginConfig'
 import VMixFaderLinkPluginSettings from '../components/faderLinkPlugins/vmix/VMixFaderLinkPluginSettings'
+import SidebandFaderLinkPluginSettings from '../components/faderLinkPlugins/sideband/SidebandFaderLinkPluginSettings'
 
 export interface FaderLinkPluginSettingsRendererProps {
     config: MixerPluginConfig
@@ -15,6 +16,7 @@ interface ClientFaderLinkPluginDefinition {
 
 const registry: Record<string, ClientFaderLinkPluginDefinition> = {
     vmix: { SettingsRenderer: VMixFaderLinkPluginSettings },
+    'sideband-link': { SettingsRenderer: SidebandFaderLinkPluginSettings },
 }
 
 export function getFaderLinkPluginSettingsRenderer(

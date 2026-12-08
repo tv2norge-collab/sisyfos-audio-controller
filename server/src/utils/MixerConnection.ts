@@ -261,6 +261,10 @@ export class MixerGenericConnection {
                                 isLinked
                             )
                         },
+                        isLinked: (channelIndex) => {
+                            const faderIndex = this.getAssignedFaderIndex(index, channelIndex)
+                            return faderIndex !== -1 && Boolean(state.faders[0].fader[faderIndex]?.isLinked)
+                        },
                         clearAllLinkCapabilities: () => {
                             state.faders[0].fader.forEach(
                                 (fader: Fader, faderIndex: number) => {

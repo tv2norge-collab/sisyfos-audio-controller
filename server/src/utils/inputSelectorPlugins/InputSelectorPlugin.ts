@@ -28,6 +28,8 @@ export interface InputSelectorPluginContext {
     mixerIndex: number
     onExternalUpdate: (update: InputSelectorUpdate) => void
     onStatus: (status: InputSelectorPluginStatus) => void
+    /** What Sisyfos has selected on a 0-based mixer channel, for a plugin whose target follows Sisyfos */
+    currentSelection?: (channelIndex: number) => number | undefined
 }
 
 export type InputSelectorPluginFactory = (

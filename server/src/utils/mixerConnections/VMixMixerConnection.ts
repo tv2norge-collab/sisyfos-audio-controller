@@ -813,6 +813,10 @@ export class VMixMixerConnection implements MixerConnection {
             onStatus: (status) => {
                 logger.data(status).debug(`Input selector plugin status [mixer ${this.mixerIndex}]`)
             },
+            currentSelection: (channelIndex) => {
+                const faderIndex = this.getAssignedFaderIndex(channelIndex)
+                return faderIndex === -1 ? undefined : state.faders[0].fader[faderIndex]?.inputSelector
+            },
         }
     }
 
