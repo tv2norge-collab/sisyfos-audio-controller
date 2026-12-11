@@ -1,7 +1,10 @@
 name: Dev Node CI
 
+permissions:
+  contents: read
+
 env:
-  node-version: 18
+  node-version: 24
   yarn-version: 4.1.0
 
 on:
@@ -18,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Access repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node-version }}
           
@@ -36,7 +39,7 @@ jobs:
         run: echo "dir=$(yarn config get cacheFolder)" >> $GITHUB_OUTPUT
 
       - name: Cache Yarn dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ${{ steps.yarn-cache-dir.outputs.dir }}
@@ -67,10 +70,10 @@ jobs:
     needs: cache-dependencies
     steps:
       - name: Access repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node-version }}
           
@@ -88,10 +91,10 @@ jobs:
       - test
     steps:
       - name: Access repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node-version }}
           
@@ -106,7 +109,7 @@ jobs:
         run: echo "dir=$(yarn config get cacheFolder)" >> $GITHUB_OUTPUT
 
       - name: Cache Yarn dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ${{ steps.yarn-cache-dir.outputs.dir }}
@@ -132,13 +135,13 @@ jobs:
         run: yarn build
 
       - name: Upload client build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ github.event.repository.name }}-client-develop
           path: client/dist
 
       - name: Upload server build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ github.event.repository.name }}-server-develop
           path: server/dist
@@ -150,7 +153,7 @@ jobs:
       defined: ${{ steps.username.outputs.defined == 'true' && steps.password.outputs.defined == 'true' }}
     steps:
       - name: Access repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check if has username
         id: username
@@ -171,34 +174,34 @@ jobs:
       - check-docker-credentials
     steps:
       - name: Access repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ github.event.repository.name }}-client-develop
           path: client/dist
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ github.event.repository.name }}-server-develop
           path: server/dist
 
       - name: Docker meta
         id: meta
-        uses: docker/metadata-action@v4
+        uses: docker/metadata-action@v6
         with:
           images: "olzzon/${{ github.event.repository.name }}"
           tags: |
             type=ref,event=branch
 
       - name: Log in to Docker Hub
-        uses: docker/login-action@v2
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build and push
-        uses: docker/build-push-action@v4
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
@@ -215,14 +218,14 @@ jobs:
         id-token: write
     steps:
         - name: Access repository
-          uses: actions/checkout@v4
+          uses: actions/checkout@v7
 
-        - uses: actions/download-artifact@v4
+        - uses: actions/download-artifact@v8
           with:
               name: ${{ github.event.repository.name }}-client-develop
               path: client/dist
 
-        - uses: actions/download-artifact@v4
+        - uses: actions/download-artifact@v8
           with:
               name: ${{ github.event.repository.name }}-server-develop
               path: server/dist
@@ -242,7 +245,7 @@ jobs:
               echo "ecrrepo-publish=$ECRREPO_PUBLISH" >> $GITHUB_OUTPUT
         - name: Configure AWS Credentials
           if: steps.ecrrepo.outputs.ecrrepo-publish == '1'
-          uses: aws-actions/configure-aws-credentials@v4
+          uses: aws-actions/configure-aws-credentials@v6
           with:
               role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
               aws-region: ${{ secrets.AWS_REGION }}
@@ -253,7 +256,7 @@ jobs:
         - name: Get the Docker tag for ecr
           id: ecr-tag
           if: steps.ecrrepo.outputs.ecrrepo-publish == '1'
-          uses: docker/metadata-action@v5
+          uses: docker/metadata-action@v6
           with:
               images: ${{ steps.login-ecr.outputs.registry }}/sisyfos-audio-controller
               tags: |
@@ -264,7 +267,7 @@ jobs:
         - name: Build and push docker image tags
           if: steps.ecrrepo.outputs.ecrrepo-publish == '1' && steps.ecr-tag.outputs.tags != 0
           id: docker_build
-          uses: docker/build-push-action@v6
+          uses: docker/build-push-action@v7
           with:
               context: .
               push: true
