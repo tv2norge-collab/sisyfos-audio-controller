@@ -22,6 +22,7 @@ import {
 } from './utils/mixerPluginRegistry'
 
 import express from 'express'
+import { rateLimit } from 'express-rate-limit'
 import path from 'path'
 import { Server } from 'http'
 import { Server as SocketServer } from 'socket.io'
@@ -43,6 +44,17 @@ const staticPath = path.join(
 )
 logger.data(staticPath).debug('Express static file path:')
 app.use(ROOT_PATH, express.static(staticPath))
+
+// Limit the HTTP API per client; static files and Socket.IO are not affected
+app.use(
+    '/api',
+    rateLimit({
+        windowMs: 60 * 1000,
+        limit: 300,
+        standardHeaders: 'draft-8',
+        legacyHeaders: false,
+    })
+)
 
 // Mixer preset file management HTTP endpoints
 app.get(

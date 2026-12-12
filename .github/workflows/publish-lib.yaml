@@ -1,7 +1,7 @@
 name: Publish prerelease
 
 env:
-  node-version: 18
+  node-version: 24
   yarn-version: 4.1.0
   node-package-manager: yarn
 
@@ -20,11 +20,11 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node-version }}
       - name: Enable Corepack
@@ -32,7 +32,7 @@ jobs:
       - name: Set Yarn Version
         run: corepack prepare yarn@${{ env.yarn-version }} --activate
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ secrets.AWS_REGION }}
