@@ -1,3 +1,11 @@
+## [1.5.0](https://github.com/tv2norge-collab/sisyfos-audio-controller/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+
+### Features
+
+* **EAV-1076:** update i18next to 27 and move to Node 24 ([cfa4eec](https://github.com/tv2norge-collab/sisyfos-audio-controller/commit/cfa4eec1d5a7ade4a515c822b8a9dc49a1693bfd))
+
+
 ## [1.4.0](https://github.com/tv2norge-collab/sisyfos-audio-controller/compare/v1.3.1...v1.4.0) (2026-10-20)
 
 
