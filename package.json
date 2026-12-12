@@ -30,9 +30,9 @@
   ],
   "engines": {
     "node": ">=22",
-    "yarn": ">=4.1.0"
+    "yarn": ">=4.19.0"
   },
-  "packageManager": "yarn@4.1.0",
+  "packageManager": "yarn@4.19.0",
   "private": true,
   "workspaces": [
     "client",
