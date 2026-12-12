@@ -10,7 +10,7 @@
         "prepare": "node prepare-package.js"
     },
     "dependencies": {
-        "server": "^1.0.38"
+        "server": "workspace:*"
     },
     "devDependencies": {
         "electron": "45.7.0",
