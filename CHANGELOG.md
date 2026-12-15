@@ -1,3 +1,18 @@
+## [1.5.0](https://github.com/tv2norge-collab/sisyfos-audio-controller/compare/v1.4.0...v1.5.0) (2026-12-15)
+
+
+### Features
+
+* **EAV-1076:** update i18next to 27 and move to Node 24 ([cfa4eec](https://github.com/tv2norge-collab/sisyfos-audio-controller/commit/cfa4eec1d5a7ade4a515c822b8a9dc49a1693bfd))
+
+
+### Bug Fixes
+
+* **EAV-1078:** remove remaining high and low advisories ([a3c9f60](https://github.com/tv2norge-collab/sisyfos-audio-controller/commit/a3c9f60fa183f9a0e31f002fb6d2b99e88d455f8))
+* **EAV-1078:** update Electron and electron-builder for the desktop wrapper ([7620c0d](https://github.com/tv2norge-collab/sisyfos-audio-controller/commit/7620c0d2730b1c116f8df7be742328a6f844e562))
+* **EAV-1078:** update vulnerable dependencies (Dependabot) ([13fdec5](https://github.com/tv2norge-collab/sisyfos-audio-controller/commit/13fdec5235ab22eb50c5d942dc7102d01dd6b713))
+
+
 ## [1.5.0](https://github.com/tv2norge-collab/sisyfos-audio-controller/compare/v1.4.0...v1.5.0) (2026-12-12)
 
 
