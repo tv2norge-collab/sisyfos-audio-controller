@@ -14,6 +14,7 @@ import {
 import { SOCKET_RETURN_PAGES_LIST } from '../../shared/src/constants/SOCKET_IO_DISPATCHERS'
 
 import express from 'express'
+import { rateLimit } from 'express-rate-limit'
 import path from 'path'
 import { Server } from 'http'
 import { Server as SocketServer } from 'socket.io'
@@ -35,6 +36,16 @@ const staticPath = path.join(
 )
 logger.data(staticPath).debug('Express static file path:')
 app.use(ROOT_PATH, express.static(staticPath))
+
+app.use(
+    '/api',
+    rateLimit({
+        windowMs: 60 * 1000,
+        limit: 300,
+        standardHeaders: 'draft-8',
+        legacyHeaders: false,
+    })
+)
 
 // Mixer preset file management HTTP endpoints
 app.get(
