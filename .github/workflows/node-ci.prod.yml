@@ -23,7 +23,7 @@ permissions:
 
 env:
   node-version: 24
-  yarn-version: 4.1.0
+  yarn-version: 4.19.0
 
 on:
   push:

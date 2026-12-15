@@ -10,11 +10,11 @@
         "prepare": "node prepare-package.js"
     },
     "dependencies": {
-        "server": "^1.0.38"
+        "server": "workspace:*"
     },
     "devDependencies": {
-        "electron": "16.2.6",
-        "electron-builder": "22.14.5"
+        "electron": "45.7.0",
+        "electron-builder": "26.18.0"
     },
     "build": {
         "appId": "com.sisyfos-audio-controller.app",
